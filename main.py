@@ -129,7 +129,7 @@ def update_patient(patient_id: str, patient_update: PatientUpdate):
 
     # Re-validate through Patient to recalculate computed fields (bmi and verdict)
     existing_patient_info["id"] = patient_id
-    patient_pydantic_obj = Patient(**existing_patient_info)
+    patient_pydantic_obj = Patient(**existing_patient_info) #
     data[patient_id] = patient_pydantic_obj.model_dump(exclude={"id"})
 
     save_data(data)
